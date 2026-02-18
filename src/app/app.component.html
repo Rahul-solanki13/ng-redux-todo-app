@@ -1,0 +1,26 @@
+<div class="container" [ngClass]="{'loading': isLoading()}">
+    <h1>Task List</h1>
+    
+    <div class="task-list">
+        @if (isLoading() && tasks().length === 0) {
+            <div class="loading">Loading...</div>
+        }
+        @if (!isLoading() && (!tasks() || tasks().length === 0)) {
+            <div class="loading">No task added yet </div>
+        }
+        @for (task of tasks(); track task.id) {
+            <div class="task">
+                <div class="task-title">
+                    <input type="checkbox" id="task{{task.id}}" [checked]="task.completed" (change)="onCompleteTask($event, task.id)">
+                    <label for="task{{task.id}}">{{ task.title }}</label>
+                </div>
+                <span class="remove-task" (click)="onRemoveTask(task.id)">❌</span>
+            </div>
+        }
+    </div>
+    
+    <div class="add-task">
+        <input type="text" placeholder="Add a new task" id="newTaskInput" [(ngModel)]="newTask">
+        <button type="button" id="addTaskButton" [disabled]="newTask.length <= 0" (click)="onAddTask()">Add Task</button>
+    </div>
+</div>
